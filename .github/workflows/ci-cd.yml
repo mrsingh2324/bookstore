@@ -1,0 +1,25 @@
+
+name: CI-CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Images
+        run: |
+          docker build -t auth ./services/auth
+          docker build -t books ./services/books
+          docker build -t gateway ./services/api-gateway
+          docker build -t frontend ./frontend
+
+      - name: Done
+        run: echo "Extend this to push to GCR & deploy to GKE"
