@@ -9,7 +9,7 @@ terraform {
 }
 
 provider "google" {
-  project = var.project_id
+  project = var.hici-493107
   region  = var.region
 }
 
